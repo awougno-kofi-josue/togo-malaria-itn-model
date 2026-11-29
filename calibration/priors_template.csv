@@ -1,0 +1,9 @@
+parameter,low,high,units,what_to_source,candidate_source_type
+a0,0.20,0.40,1/day,biting rate = human blood index / gonotrophic cycle length,entomological surveys (HLC/PSC) in Togo sentinel sites; VectorLink/PMI entomology reports
+b,0.20,0.80,-,mosquito-to-human infection probability,literature (Anopheles gambiae s.l. / P. falciparum)
+c,0.10,0.80,-,human-to-mosquito infection probability,literature; membrane-feeding studies
+m,1.0,4.0,-,mosquitoes per human,human biting rate / a ; larval and adult density surveys
+g,0.05,0.20,1/day,recovery rate (1/infectious duration incl. treatment),clinical literature; treatment-seeking from MIS
+mu0,0.05,0.20,1/day,-log(daily survival probability),parity / mark-release-recapture
+p,0.20,0.29,1/day,ITN-attributable reduction in effective biting,experimental hut trials; net-use data
+q,0.05,0.30,1/day,ITN-attributable increase in mosquito mortality,experimental hut trials; WHO bioassays; resistance status

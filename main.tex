@@ -1,0 +1,602 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[left=1.65cm,right=1.65cm,top=1.75cm,bottom=1.8cm,columnsep=0.62cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,hyperref,enumitem,array,xcolor,float}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}{Proposition}\newtheorem{lemma}{Lemma}\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathcal{R}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\title{\Large Global Dynamics and Critical Insecticide-Treated Net Coverage for Malaria in Togo: A Mathematical Modelling Approach}
+
+\author{
+	Kofi Yosua Awougno\\[2pt]
+	\small Department of Mathematics, COMSATS University Islamabad, Islamabad Campus\\
+	\small ORCID: \href{https://orcid.org/0009-0004-1333-3557}{0009-0004-1333-3557}
+	\thanks{Scientific supervisor: Iftikhar Ahmed, Department of Mathematics, COMSATS University Islamabad. Supervisor ORCID: to be added if available.}
+}
+\date{\today}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black}
+
+\begin{document}
+	\twocolumn[
+	\begin{@twocolumnfalse}
+		\maketitle
+		\begin{abstract}
+			We study a Ross--Macdonald malaria model in which effective insecticide-treated-net (ITN) coverage $\eta\in\lbrack 0,1\rbrack$ reduces the biting rate and increases mosquito mortality, and we apply it to Togo with parameter values derived from Togolese surveys. We prove: (i) the disease-free equilibrium (DFE) is globally asymptotically stable whenever the reproduction number satisfies $\R(\eta)\le1$, by an explicit linear Lyapunov function and LaSalle's principle, for the classical model and for an extension with the extrinsic incubation period; (ii) for $\R<1$ convergence is globally exponential with an explicit rate and time bound; (iii) for $\R>1$ there is a unique endemic equilibrium that attracts every nonzero solution; (iv) the critical coverage $\eta_c$ is the unique root of $\R=1$, and a critical vector density $m_c(\eta)$ characterises when nets alone can suffice; (v) under waning coverage, elimination is guaranteed if the trough coverage exceeds $\eta_c$; (vi) for seasonal coverage, with the model unchanged, a Floquet criterion is sharp and much weaker than the trough criterion; (vii) the physical parameters are structurally non-identifiable; and (viii) a semi-implicit scheme preserves positivity and elimination for every step size. For Togo, with an assumed human-biting rate of $17.5$ bites per person per night, $\R(0)=112$ and $\R(1)=2.14$: nets alone cannot bring $\R$ below one, and at the $2017$ use level of $63.1\%$ the vector density would have to fall by $93\%$ through other measures. A critical coverage exists only if the biting rate is below $8.2$ bites per person per night ($\eta_c=0.524$ for the reference density $m=2.5$). The conclusions are conditional on point parameter values and propose no national target.
+		\end{abstract}
+		
+		\vspace{3pt}
+		\noindent\textbf{Keywords:} Ross--Macdonald model; malaria in Togo; insecticide-treated nets; global stability; critical coverage; waning coverage; structural identifiability; nonstandard finite differences.
+		\vspace{8pt}
+	\end{@twocolumnfalse}
+	]
+	
+	\section{Introduction}\label{sec:intro}
+	\subsection{Motivation}
+	Malaria remains a major public-health burden in Togo. The WHO Regional Office for Africa and the Togolese government report on the order of two million cases and about a thousand deaths per year \cite{who2026,rtg2026}. These are routine annual totals; they are not point prevalence, and differences between routine reports, survey indicators and modelled estimates arise from case detection, reporting completeness and statistical methods. ITNs reduce human--mosquito contact and may raise vector mortality, but their effect depends on whether people have access to a net and sleep under it: analyses of Togolese population-based surveys report household ownership of 85\% but population-level use of 63\% in 2017 \cite{kombate2025}. In this paper $\eta$ therefore denotes the \emph{effective} protected fraction (use $\times$ net integrity and efficacy), not ownership. Togo has carried out a nationwide ITN distribution in 2026 \cite{rtg2026}; the effective coverage it achieved has not been measured, so the 2017 figures are a pre-campaign reference and results are reported as functions of $\eta$.
+	
+	
+	\subsection{Related work and what is (and is not) new}
+	Ross--Macdonald models and their threshold theory are classical \cite{macdonald1957,smith2012,hethcote2000}. The impact of vector-control measures on biting and mortality has been analysed in compartmental models with sensitivity analysis \cite{chitnis2008} and in detailed transmission models used to compare interventions \cite{griffin2010}. Reproduction numbers are computed by the next-generation method \cite{vdd2002}, and global stability of infectious-disease models is routinely obtained from linear Lyapunov functions built from the left Perron eigenvector \cite{shuai2013}. Planar cooperative systems have particularly simple dynamics \cite{smith1995}, and nonstandard finite-difference schemes are designed to retain such structure \cite{mickens1994}.
+	
+	These ingredients are standard. The contribution of this paper is a self-contained, fully proved treatment of the \emph{coverage-dependent} system that goes beyond the usual statement ``the DFE is stable if $\R<1$'': it gives (a) global results including the critical case $\R=1$ and the full endemic theory; (b) an explicit rate and time-to-elimination bound; (c) a rigorous elimination criterion for waning coverage between campaigns, directly relevant to distribution programmes; (d) the quantitative effect of the EIP and of the \emph{shape} of the net-response function on $\eta_c$; (e) an exact structural non-identifiability result that determines what a calibration can and cannot recover; (f) a Floquet-based elimination criterion for seasonal effective coverage with the model unchanged; and (g) a discretisation whose qualitative behaviour is independent of the step size.
+	Global stability analyses of malaria transmission models, including models with control interventions, are well established \cite{feng2015,chitnis2008,shuai2013}. The present paper adds the coverage-dependent threshold structure for ITNs, a vector-density criterion tied to Togolese entomological data, and the waning-, seasonal- and identifiability-based results listed above.
+	
+	\subsection{Organisation}
+	Section~\ref{sec:model} presents the models; Section~\ref{sec:R} the reproduction number and $\eta_c$; Section~\ref{sec:gas} global stability of the DFE and exponential decay; Section~\ref{sec:endemic} the endemic equilibrium; Section~\ref{sec:waning} waning coverage; Section~\ref{sec:season} seasonal coverage; Section~\ref{sec:nsfd} the discretisation; Section~\ref{sec:ident} identifiability and sensitivity; Section~\ref{sec:cal} the calibration framework for Togo; Section~\ref{sec:num} numerical verification; Sections~\ref{sec:disc}--\ref{sec:concl} discussion and conclusions.
+	
+	\section{Models and basic properties}\label{sec:model}
+	Let $x(t)$ be the fraction of infectious humans and $y(t)$ the fraction of infectious mosquitoes, with time in days. \textbf{Model A} (classical) is
+	\begin{equation}
+		\begin{aligned}
+			x' &= mab\,y(1-x)-\gamma x,\\
+			y' &= acx(1-y)-\mu y.
+		\end{aligned}
+		\tag{A}
+	\end{equation}
+	where $m$ is the mosquito-to-human ratio, $a$ the effective biting rate per mosquito, $b$ and $c$ the mosquito-to-human and human-to-mosquito transmission probabilities, $\gamma$ the human recovery rate and $\mu$ the mosquito mortality rate; $a,\gamma,\mu$ have units day$^{-1}$ and $m,b,c,x,y$ are dimensionless. Nets act through
+	\begin{equation}
+		\begin{aligned}
+			a(\eta) &= a_0-p\eta,\qquad
+			\mu(\eta)=\mu_0+q\eta,\\
+			0 &\le \eta\le 1,\qquad
+			0<p\le a_0,\qquad q\ge0.
+		\end{aligned}
+		\tag{N}
+	\end{equation}
+	\textbf{Model B} adds latent (exposed) mosquitoes $e$ and infectious mosquitoes $z$, with $s=1-e-z$ and EIP $1/\sigma$:
+	\begin{equation}
+		\begin{aligned}
+			x' &= mab\,z(1-x)-\gamma x,\\
+			e' &= acx s-(\sigma+\mu)e,\\
+			z' &= \sigma e-\mu z.
+		\end{aligned}
+		\tag{B}
+	\end{equation}
+	Model A is the limit $\sigma\to\infty$ ($z\equiv y$).
+	\paragraph{Assumptions.} Homogeneous mixing; constant populations and $m$; rates constant in time for fixed $\eta$ (relaxed in Section~\ref{sec:waning}); one infectious state per host type (plus latency in B); no immunity, treatment, seasonality, spatial structure or importation. The linear forms (N) are simplifying assumptions; Section~\ref{sec:nonlin} treats general monotone responses.
+	\begin{lemma}[Invariance]\label{lem:inv}
+		$\Omega_A=[0,1]^2$ and $\Omega_B=\{x\in[0,1],\,e,z\ge0,\,e+z\le1\}$ are positively invariant for every $\eta\in[0,1]$, also for time-varying $\eta(t)$.
+	\end{lemma}
+	\begin{proof}
+		The vector fields are locally Lipschitz. On $x=0$: $x'=mab\,z\ge0$ (or $mab\,y\ge0$); on $x=1$: $x'=-\gamma<0$. On $y=0$ (A): $y'=acx\ge0$; on $y=1$: $y'=-\mu<0$. For (B): on $e=0$, $e'=acxs\ge0$; on $z=0$, $z'=\sigma e\ge0$; on $e+z=1$ we have $s=0$ and $(e+z)'=-\mu<0$. The field points into the region on its boundary, so solutions starting there remain there; all solutions are bounded and global.
+	\end{proof}
+	\begin{lemma}[Comparison for Metzler systems]\label{lem:comp}
+		Let $J$ be a constant Metzler matrix (off-diagonal entries $\ge0$) and let $u:[0,\infty)\to\mathbb{R}^n_{\ge0}$ be $C^1$ with $u'\le Ju$ componentwise. Then $u(t)\le e^{Jt}u(0)$.
+	\end{lemma}
+	\begin{proof}
+		$e^{Jt}\ge0$ entrywise for Metzler $J$ \cite{smith1995,berman1994}. Put $w=u'-Ju\le0$. Variation of constants \cite[\S3.4]{teschl2012} gives $u(t)=e^{Jt}u(0)+\int_0^te^{J(t-s)}w(s)\,ds\le e^{Jt}u(0)$.
+	\end{proof}
+	
+	\section{Reproduction number and critical coverage}\label{sec:R}
+	\subsection{Next-generation derivation}
+	For Model A the infected variables are $(x,y)$, with new-infection terms $\mathcal F=(mab\,y,\ ac\,x)^T$ and transitions $\mathcal V=(\gamma x,\ \mu y)^T$ at the DFE. Then
+	\[
+	\begin{aligned}
+		F&=\begin{pmatrix}0&mab\\ac&0\end{pmatrix},
+		&T&=\begin{pmatrix}\gamma&0\\0&\mu\end{pmatrix},\\
+		FT^{-1}&=\begin{pmatrix}0&mab/\mu\\ac/\gamma&0\end{pmatrix}.
+	\end{aligned}
+	\]
+	and the spectral radius of $FT^{-1}$ is $\sqrt{ma^2bc/(\gamma\mu)}$. Following the vector--host cycle convention we work with its square
+	\begin{equation}
+		\R_A(\eta)=\frac{m\,a(\eta)^2bc}{\gamma\,\mu(\eta)},\qquad \R_B(\eta)=\frac{m\,a(\eta)^2bc}{\gamma\,\mu(\eta)}\cdot\frac{\sigma}{\sigma+\mu(\eta)}. \tag{R}
+	\end{equation}
+	Both conventions yield the same threshold. The factor $\sigma/(\sigma+\mu)$ is the probability that a newly infected mosquito survives the (exponentially distributed) EIP. Writing the Jacobian of (A) at the DFE as $J_0=F-T$, the DFE is stable iff $\det J_0=\gamma\mu(1-\R_A)>0$ (the trace $-(\gamma+\mu)$ is always negative).
+	\subsection{The critical coverage}
+	\begin{proposition}[Unique critical coverage]\label{prop:eta}
+		Assume $\R(0)>1>\R(1)$ for $\R\in\{\R_A,\R_B\}$. Then $\R$ is strictly decreasing on $[0,1]$ and there is exactly one $\eta_c\in(0,1)$ with $\R(\eta_c)=1$; moreover $\R<1$ iff $\eta>\eta_c$. For Model A,
+		\begin{equation}
+			\begin{aligned}
+				\eta_c &= \frac{-A_1-\sqrt{A_1^2-4A_2A_0}}{2A_2},\\[2pt]
+				A_2 &= mbc p^2,\\
+				A_1 &= -2ma_0pbc-\gamma q,\\
+				A_0 &= \gamma\mu_0\bigl(\R_A(0)-1\bigr).
+			\end{aligned}
+			\label{eq:etac}
+		\end{equation}
+	\end{proposition}
+	\begin{proof}
+		On $[0,a_0/p)\supseteq[0,1]$,
+		\[
+		\begin{aligned}
+			\frac{d}{d\eta}\log\R_A
+			&=-\frac{2p}{a_0-p\eta}-\frac{q}{\mu_0+q\eta}<0,\\
+			\frac{d}{d\eta}\log\frac{\sigma}{\sigma+\mu}
+			&=-\frac{q}{\sigma+\mu}\le0.
+		\end{aligned}
+		\]
+		Strict monotonicity, continuity and the sign conditions give existence, uniqueness and the characterisation. For A, $\R_A=1$ is equivalent to $f(\eta)=A_2\eta^2+A_1\eta+A_0=0$ with $f(0)>0>f(1)$ and $A_2>0$; the parabola opens upward and $f(a_0/p)=-\gamma(\mu_0+qa_0/p)<0$, so $a_0/p\ge1$ lies strictly between the roots and the root in $(0,1)$ is the smaller one.
+	\end{proof}
+	\begin{remark}[Nets alone may not suffice]
+		If $\R(1)\ge1$, no coverage level yields $\R<1$ and Proposition~\ref{prop:eta} does not apply. Complementary measures (prompt diagnosis and treatment, indoor residual spraying where appropriate, other vector control) would then have to be assessed. Equality $\R=1$ is a critical boundary, not a guarantee of rapid elimination (Section~\ref{sec:gas}).
+	\end{remark}
+	\begin{corollary}[Critical vector density]\label{cor:mc}
+		For fixed $\eta$, $\R_A(\eta)<1$ if and only if $m<m_c(\eta):=\gamma\mu(\eta)/\big(a(\eta)^2bc\big)$, and $m_c$ is strictly increasing in $\eta$. In particular nets alone can give $\R_A<1$ for some $\eta\in[0,1]$ if and only if $m<m_c(1)$. Since the human-biting rate is $\mathrm{HBR}=a_0m$, the same statement holds for $\mathrm{HBR}<\mathrm{HBR}_c(\eta)=a_0m_c(\eta)$.
+	\end{corollary}
+	\begin{proof}
+		$\R_A$ is linear in $m$ with positive slope, which gives the equivalence; $m_c=\gamma\mu/(a^2bc)$ increases with $\eta$ because $\mu$ increases and $a$ decreases.
+	\end{proof}
+	\subsection{Nonlinear net-response functions}\label{sec:nonlin}
+	Linear responses are not biological laws. Let $g:[0,1]\to[0,1]$ be continuous, strictly increasing, $g(0)=0$, $g(1)=1$, and
+	\begin{equation}
+		\begin{aligned}
+			a(\eta) &= a_0\bigl(1-\phi g(\eta)\bigr),\\
+			\mu(\eta) &= \mu_0\bigl(1+\psi g(\eta)\bigr),\\
+			0 &< \phi\le1,\qquad \psi\ge0.
+		\end{aligned}
+		\tag{N$'$}
+	\end{equation}
+	Then $\R$ is strictly decreasing, Proposition~\ref{prop:eta} holds verbatim (with the root found numerically), and \emph{all} theorems below hold, since their proofs use only that $a$ is decreasing and $\mu$ is increasing in $\eta$. The linear case is $g(\eta)=\eta$, $\phi=p/a_0$, $\psi=q/\mu_0$. Section~\ref{sec:num} shows that the choice $g(\eta)=\eta^k$ changes $\eta_c$ over a wider range than one-at-a-time variation of $p$ or $q$ over plausible scenario ranges.
+	
+	
+	\section{Global stability of the DFE and exponential decay}\label{sec:gas}
+	\begin{theorem}[Global asymptotic stability of the DFE]\label{thm:gas}
+		Fix $\eta\in[0,1]$. If $\R_A(\eta)\le1$, the DFE $(0,0)$ of (A) is globally asymptotically stable in $\Omega_A$. If $\R_B(\eta)\le1$, the DFE $(0,0,0)$ of (B) is globally asymptotically stable in $\Omega_B$.
+	\end{theorem}
+	\begin{proof}[Proof for (A)]
+		Let $k=mab/\mu$ and $V=x+k\,y$; $V\ge0$ with equality only at the origin. Along solutions,
+		\begin{equation*}
+			\begin{aligned}
+				V' &= mab y-mabxy-\gamma x
+				+k(acx-acxy-\mu y)\\
+				&= \gamma(\R_A-1)x
+				-mab\left(1+\frac{ac}{\mu}\right)xy.
+			\end{aligned}
+		\end{equation*}
+		because
+		\begin{equation*}
+			k\mu=mab,\qquad
+			kac=\frac{ma^2bc}{\mu}=\gamma\R_A.
+		\end{equation*}
+		These identities cancel the terms linear in $y$. Hence $V'\le\gamma(\R_A-1)x\le0$ on $\Omega_A$, so the DFE is Lyapunov stable. $\Omega_A$ is compact and positively invariant; by LaSalle's principle \cite{lasalle1976} every solution converges to the largest invariant subset of $E=\{V'=0\}$. If $\R_A<1$, $E=\{x=0\}$; if $\R_A=1$, $E=\{x=0\}\cup\{y=0\}$. An invariant subset of $\{x=0\}$ needs $x'=mab\,y=0$, so $y=0$; an invariant subset of $\{y=0\}$ needs $y'=ac\,x=0$, so $x=0$. The largest invariant set is $\{(0,0)\}$.
+	\end{proof}
+	\begin{proof}[Proof for (B)]
+		Let
+		\[
+		\beta=\frac{mab}{\mu},\qquad
+		V=x+\frac{\beta\sigma}{\sigma+\mu}e+\beta z.
+		\]
+		The weights are the components of the left Perron vector of $FT^{-1}$ for the infected variables $(x,e,z)$. The cancellations are
+		\begin{equation*}
+			\begin{aligned}
+				\beta\mu &= mab,\\
+				\frac{\beta\sigma}{\sigma+\mu}(\sigma+\mu)&=\beta\sigma,\\
+				-\gamma+\frac{\beta\sigma}{\sigma+\mu}ac&=\gamma(\R_B-1).
+			\end{aligned}
+		\end{equation*}
+		Substituting $s=1-e-z$,
+		\begin{equation*}
+			\begin{aligned}
+				V' &= \gamma(\R_B-1)x-mabxz\\
+				&\quad-\frac{\beta\sigma ac}{\sigma+\mu}x(e+z)\\
+				&\le \gamma(\R_B-1)x\le0.
+			\end{aligned}
+		\end{equation*}
+		If $\R_B<1$, $V'=0\Rightarrow x=0$, whence $e'=-(\sigma+\mu)e$ and $z'=\sigma e-\mu z$ force $e=z=0$ on an invariant set. If $\R_B=1$, $V'=0\Rightarrow x=0$ or $e=z=0$; in the latter case $x'=-\gamma x$ forces $x=0$. LaSalle gives the claim.
+	\end{proof}
+	\begin{remark}
+		$V$ is the standard left-eigenvector Lyapunov function \cite{shuai2013}; here it is applied to the coverage-dependent system, including the boundary case $\R=1$ and the exact invariant region. Because the result holds from \emph{every} initial state in $\Omega$, initial-condition scans are unnecessary.
+	\end{remark}
+	\begin{theorem}[Global exponential decay and a time bound]\label{thm:exp}
+		Let $\R_A(\eta)<1$ and
+		\[
+		J_0=\begin{pmatrix}-\gamma&mab\\ac&-\mu\end{pmatrix}.
+		\]
+		The eigenvalues are
+		\[
+		\lambda_\pm=\frac12\left(-(\gamma+\mu)
+		\pm\sqrt{(\gamma-\mu)^2+4ma^2bc}\right),
+		\]
+		with $\lambda_-<\lambda_+<0$. For every solution in $\Omega_A$,
+		\begin{equation}
+			\begin{aligned}
+				u(t)&=(x,y)^T\le e^{J_0t}u(0)
+				&&\text{componentwise},\\
+				\|u(t)\|&\le C e^{-\rho t}\|u(0)\|,
+				&&\rho=-\lambda_+>0.
+			\end{aligned}\label{eq:exp}
+		\end{equation}
+		where $C$ depends only on $J_0$. As $\R_A\uparrow1$, $\rho=\dfrac{\gamma\mu(1-\R_A)}{\gamma+\mu}\,(1+o(1))$.
+	\end{theorem}
+	\begin{proof}
+		The discriminant is positive, so $\lambda_\pm$ are real, and $\lambda_+\lambda_-=\det J_0=\gamma\mu(1-\R_A)>0$ with $\lambda_++\lambda_-<0$ give $\lambda_\pm<0$. From (A), $x'\le mab\,y-\gamma x$ and $y'\le ac\,x-\mu y$ because $(1-x),(1-y)\le1$ and $x,y\ge0$; that is, $u'\le J_0u$, and $J_0$ is Metzler. Lemma~\ref{lem:comp} gives the componentwise bound; diagonalising $J_0$ gives $\|e^{J_0t}\|\le Ce^{\lambda_+t}$ (matrix exponential and linear systems: \cite[\S\S3.1--3.2]{teschl2012}). For the asymptotics, $\lambda_-\to-(\gamma+\mu)$ as $\R_A\to1$ and $\lambda_+=\det J_0/\lambda_-$.
+	\end{proof}
+	\begin{corollary}[Time to near-elimination]\label{cor:time}
+		If $\R_A<1$ then $x(t)\le\big(e^{J_0t}u(0)\big)_1$ for all $t\ge0$, so the first time at which the right-hand side drops below a threshold $\varepsilon$ is a guaranteed upper bound on the time after which $x\le\varepsilon$. The e-folding time of the slowest mode is $1/\rho\approx(\gamma+\mu)/\big(\gamma\mu(1-\R_A)\big)$ near the threshold.
+	\end{corollary}
+	\begin{remark}[Why $\R=1$ and $\R=1^-$ are slow]
+		Theorem~\ref{thm:exp} makes the slow near-threshold dynamics quantitative: the decay rate vanishes linearly in $1-\R_A$, so modest margins below $\eta_c$ imply multi-year time scales (Section~\ref{sec:num}). At $\R=1$ the decay is algebraic, not exponential, and no rate holds.
+	\end{remark}
+	
+	\section{Endemic equilibrium for $\R>1$}\label{sec:endemic}
+	\begin{theorem}[Endemic dynamics of Model A]\label{thm:endemic}
+		(i) If $\R_A\le1$, (A) has no equilibrium in $\Omega_A$ other than $(0,0)$. If $\R_A>1$, there is exactly one further equilibrium $E^*=(x^*,y^*)\in(0,1)^2$,
+		\[
+		x^*=\frac{\gamma\mu(\R_A-1)}{ac(\gamma+mab)},\qquad y^*=\frac{ac\,x^*}{\mu+ac\,x^*}.
+		\]
+		(ii) $x^*\downarrow0$ as $\R_A\downarrow1$: the bifurcation at $\R_A=1$ is forward (transcritical without backward branch). (iii) $E^*$ is locally asymptotically stable. (iv) If $\R_A>1$ every solution with $u(0)\in\Omega_A\setminus\{(0,0)\}$ converges to $E^*$, and $(0,0)$ is unstable.
+	\end{theorem}
+	\begin{proof}
+		(i) If $x=0$ then $y'=-\mu y=0$ gives $y=0$; if $y=0$ then $x'=-\gamma x=0$ gives $x=0$; $x=1$ is impossible since $x'=-\gamma$ there, and similarly $y=1$. So other equilibria are interior. Setting $y'=0$ gives $y=acx/(\mu+acx)$; inserting into $x'=0$ gives $\gamma(\mu+ac\,x)=ma^2bc(1-x)$ (after dividing by $x>0$), hence the stated $x^*$, positive iff $\R_A>1$. Also $x^*<1$ because $ma^2bc-\gamma\mu<ac\gamma+ma^2bc$.\ (ii) is immediate from the formula.
+		
+		(iii) At $E^*$ the Jacobian is $J^*=\begin{pmatrix}-(mab\,y^*+\gamma)&mab(1-x^*)\\ac(1-y^*)&-(ac\,x^*+\mu)\end{pmatrix}$. Its trace is negative. From the equilibrium equations $mab(1-x^*)=\gamma x^*/y^*$ and $ac(1-y^*)=\mu y^*/x^*$, so the product of the off-diagonal entries is $\gamma\mu$ and
+		\[
+		\det J^*=(mab\,y^*+\gamma)(ac\,x^*+\mu)-\gamma\mu>0 .
+		\]
+		(iv) The system is cooperative on $\Omega_A$ ($\partial x'/\partial y=mab(1-x)\ge0$, $\partial y'/\partial x=ac(1-y)\ge0$), and every bounded orbit of a planar cooperative system converges to an equilibrium \cite{smith1995}. It remains to exclude convergence to the origin. A solution with $u(0)\ne0$ enters the open square at once: if, say, $x(0)=0<y(0)$ then $x'(0)=mab\,y(0)>0$, and $x'\ge-(mab\,y+\gamma)x$ keeps positive components positive. Suppose $u(t)\to0$. Fix $\delta\in(0,1)$ so small that the Metzler matrix $J_\delta=\begin{pmatrix}-\gamma&(1-\delta)mab\\(1-\delta)ac&-\mu\end{pmatrix}$ has positive dominant eigenvalue $\lambda_\delta>0$; this is possible because $\R_A>1$ means $\det J_0<0$, i.e.\ $\lambda_+(J_0)>0$, and $\lambda_\delta\to\lambda_+(J_0)$. Let $w>0$ be a left Perron vector of $J_\delta$. Once $x,y\le\delta$ we have $u'\ge J_\delta u$, hence $(w\cdot u)'\ge\lambda_\delta(w\cdot u)>0$, so $w\cdot u$ grows exponentially, contradicting $u\to0$. Therefore $u(t)\to E^*$.
+	\end{proof}
+	\begin{remark}
+		Theorem~\ref{thm:endemic} closes the gap left by a local analysis: for $\R_A>1$ the infection does not merely ``destabilise'' the DFE; it persists at the unique level $x^*$ from every nonzero initial state. For Model B the corresponding statement is left for future work.
+		
+	\end{remark}
+	
+	\section{Waning coverage between campaigns}\label{sec:waning}
+	Nets lose effectiveness through wear, washing and loss, and are replenished by distribution campaigns; hence $\eta$ varies in time. Allow $\eta:[0,\infty)\to[0,1]$ piecewise continuous, with $a(t)=a(\eta(t))$ and $\mu(t)=\mu(\eta(t))$ in (A).
+	\begin{theorem}[Elimination under waning coverage]\label{thm:waning}
+		Suppose $\eta(t)\ge\eta_-$ for all $t\ge0$ with $\R_A(\eta_-)<1$, i.e.\ $\eta_->\eta_c$. Then for every solution of the non-autonomous system in $\Omega_A$,
+		\[
+		\begin{aligned}
+			u(t)&\le e^{J_0(\eta_-)t}u(0),\\
+			\|u(t)\|&\le C(\eta_-)e^{-\rho(\eta_-)t}\|u(0)\|.
+		\end{aligned}
+		\]
+		so the DFE is globally exponentially stable irrespective of the oscillation of $\eta(t)$ above the trough $\eta_-$.
+	\end{theorem}
+	\begin{proof}
+		Since $a(\cdot)$ is decreasing and $\mu(\cdot)$ is increasing, $\eta(t)\ge\eta_-$ implies $a(t)\le a(\eta_-)$ and $\mu(t)\ge\mu(\eta_-)$. Using $x,y,(1-x),(1-y)\ge0$,
+		\[
+		x'\le m\,a(\eta_-)b\,y-\gamma x,\qquad y'\le a(\eta_-)c\,x-\mu(\eta_-)\,y,
+		\]
+		that is, $u'\le J_0(\eta_-)u$. The comparison argument of Lemma~\ref{lem:comp} (which needs only $u'\le Ju$ a.e.\ with constant Metzler $J$) and Theorem~\ref{thm:exp} for $\eta_-$ finish the proof.
+	\end{proof}
+	\begin{corollary}[Trough criterion]
+		For a campaign schedule with peak coverage $\eta_{\max}$, campaign interval $T$ and exponential retention $\eta(t)=\eta_{\max}e^{-\delta(t\bmod T)}$, elimination is guaranteed if $\eta_{\max}e^{-\delta T}>\eta_c$. Equivalently, the \emph{minimum} (end-of-cycle) effective coverage, not the average, must exceed $\eta_c$.
+	\end{corollary}
+	\begin{remark}
+		The condition is sufficient, not necessary: a short excursion of $\R(\eta(t))$ above one need not reverse the decline if prevalence is already small (see the numerical illustration). The exact condition for periodic coverage is given in Section~\ref{sec:season}.
+	\end{remark}
+	
+	\section{Seasonal effective coverage}\label{sec:season}
+	Net use varies through the year with rainfall, temperature, nuisance biting and agricultural activity. Without changing system (A) or the response (N), let $\eta(t)$ be $T$-periodic ($T=365$ days) and piecewise continuous with values in $[0,1]$, for example
+	\begin{equation}
+		\eta(t)=\bar\eta+A\cos\!\big(2\pi(t-t_p)/T\big),\qquad 0\le A\le\min\{\bar\eta,1-\bar\eta\},\label{eq:seas}
+	\end{equation}
+	with mean $\bar\eta$, amplitude $A$ and peak time $t_p$; $a(t)=a(\eta(t))$ and $\mu(t)=\mu(\eta(t))$, while $m,b,c,\gamma$ remain constant. The linearisation at the DFE is $u'=J_0(t)u$ with the $T$-periodic Metzler matrix
+	\[
+	J_0(t)=\begin{pmatrix}-\gamma&m\,a(t)\,b\\a(t)\,c&-\mu(t)\end{pmatrix}.
+	\]
+	Let $\Phi(t)$ be its fundamental matrix with $\Phi(0)=I$, let $\Phi(T)$ be the monodromy matrix, $\varrho=\rho(\Phi(T))$ its spectral radius (dominant Floquet multiplier) and $\lambda_F=T^{-1}\ln\varrho$ the Floquet exponent. The fundamental matrix, monodromy matrix and Floquet multipliers are standard concepts for periodic linear systems \cite[\S\S3.4, 3.6]{teschl2012}; their use for epidemic thresholds in periodic environments is developed in \cite{bg2006,wz2008}.
+	\begin{lemma}\label{lem:evol}
+		For a Metzler $J(t)$ the evolution operator $\Phi(t,s)=\Phi(t)\Phi(s)^{-1}$ is entrywise nonnegative for $t\ge s$, and if $u\ge0$ satisfies $u'\le J(t)u$ then $u(t)\le\Phi(t)u(0)$.
+	\end{lemma}
+	\begin{proof}
+		Choose $c>0$ with $M(t)=J(t)+cI\ge0$ entrywise. The Picard series for $v'=M(t)v$ has nonnegative terms, so its evolution operator is nonnegative, and $\Phi(t,s)=e^{-c(t-s)}\times$(that operator)$\ge0$. With $w=u'-J(t)u\le0$, variation of constants gives $u(t)=\Phi(t)u(0)+\int_0^t\Phi(t,s)w(s)\,ds\le\Phi(t)u(0)$.
+	\end{proof}
+	\begin{theorem}[Seasonal coverage: Floquet criterion]\label{thm:season}
+		(i) If $\varrho<1$, the DFE of the non-autonomous system is globally asymptotically stable in $\Omega_A$, with $u(t)\le\Phi(t)u(0)$ and exponential decay at rate $-\lambda_F$. (ii) If $\varrho>1$, the DFE is unstable. (iii) If $\eta(t)\ge\eta_-$ with $\R_A(\eta_-)<1$, then $\varrho\le e^{\lambda_+(\eta_-)T}<1$; the trough criterion of Theorem~\ref{thm:waning} is therefore sufficient for (i).
+	\end{theorem}
+	\begin{proof}
+		(i) By Lemma~\ref{lem:inv} and $(1-x),(1-y)\le1$ we have $u'\le J_0(t)u$, so Lemma~\ref{lem:evol} gives $u(t)\le\Phi(t)u(0)$. Periodicity gives $\Phi(kT+s)=\Phi(s)\Phi(T)^k$, and $\|\Phi(T)^k\|\le C_\epsilon(\varrho+\epsilon)^k$ for every $\epsilon>0$; choosing $\varrho+\epsilon<1$ yields exponential decay, and $\sup_{s\le T}\|\Phi(s)\|<\infty$ yields Lyapunov stability. (ii) is the instability of the zero solution of a periodic linear system with a Floquet multiplier of modulus larger than one, and the nonlinear system is a perturbation of it at the DFE (Floquet theory; see \cite{bg2006,wz2008}, where $\varrho<1$ is shown equivalent to the periodic reproduction number being below one). (iii) $J_0(t)\le J_0(\eta_-)$ entrywise, because $a(\eta(t))\le a(\eta_-)$ and $\mu(\eta(t))\ge\mu(\eta_-)$; comparison of matrix solutions of Metzler systems gives $\Phi(T)\le e^{J_0(\eta_-)T}$ and hence $\varrho\le e^{\lambda_+(\eta_-)T}$.
+	\end{proof}
+	\begin{remark}[Phase and what is held fixed]
+		A time shift $t\mapsto t+t_p$ conjugates $\Phi(T)$, so $\varrho$ does not depend on the phase $t_p$ when only $\eta$ is seasonal. If $m$, $a_0$ or $\mu_0$ were also seasonal (for example with rainfall), the alignment between the net-use season and the transmission season would matter; that changes the model and is not treated here.
+	\end{remark}
+	\begin{remark}[Seasonal critical mean coverage]
+		For a fixed waveform and amplitude $A$, define $\bar\eta_c(A)$ by $\varrho(\bar\eta,A)=1$. For $A=0$ this is the constant-coverage threshold $\eta_c$.
+	\end{remark}
+	
+	
+	\section{A step-size-independent discretisation (Model A)}\label{sec:nsfd}
+	Explicit Euler can leave $[0,1]^2$ for large $h$ and may diverge. Treating the loss terms implicitly gives the semi-implicit (nonstandard) scheme
+	\begin{equation}
+		x_{n+1}=\frac{x_n+h\,mab\,y_n}{1+h(mab\,y_n+\gamma)},\qquad y_{n+1}=\frac{y_n+h\,ac\,x_n}{1+h(ac\,x_n+\mu)}.\tag{NSFD}
+	\end{equation}
+	It is Euler's method with $x_{n+1}$ replacing $x_n$ in the terms $(1-x)$ and $-\gamma x$ of the first equation (analogously for $y$), $x_{n+1}-x_n=h[mab\,y_n(1-x_{n+1})-\gamma x_{n+1}]$, solved explicitly for $x_{n+1}$; the local truncation error is $O(h^2)$ so the scheme is consistent of order one.
+	\begin{theorem}\label{thm:nsfd}
+		For every $h>0$: (i) $[0,1]^2$ is invariant under (NSFD); (ii) if $\R_A<1$, every orbit in $[0,1]^2$ converges to $(0,0)$; (iii) the fixed points of (NSFD) coincide with the equilibria of (A) (in particular $(0,0)$ and, if $\R_A>1$, $E^*$).
+	\end{theorem}
+	\begin{proof}
+		(i) The numerators are nonnegative; $x_n\le1$ gives $x_n+h\,mab\,y_n\le1+h\,mab\,y_n\le1+h(mab\,y_n+\gamma)$, so $x_{n+1}\le1$; likewise for $y$. (ii) Dropping the nonnegative terms in the denominators that involve the state, $u_{n+1}\le Mu_n$ componentwise with
+		\[
+		M=\begin{pmatrix}\frac1{1+h\gamma}&\frac{h\,mab}{1+h\gamma}\\[3pt]\frac{h\,ac}{1+h\mu}&\frac1{1+h\mu}\end{pmatrix}\ge0 .
+		\]
+		$I-M$ is a $Z$-matrix with positive diagonal $\frac{h\gamma}{1+h\gamma},\frac{h\mu}{1+h\mu}$ and
+		\[
+		\det(I-M)=\frac{h^2\gamma\mu}{(1+h\gamma)(1+h\mu)}\,(1-\R_A)>0 ,
+		\]
+		so $I-M$ is a nonsingular $M$-matrix \cite{berman1994} and $\rho(M)<1$. Then $0\le u_n\le M^nu_0\to0$. (iii) At a fixed point the update reduces to the algebraic equilibrium equations of (A).
+	\end{proof}
+	\begin{remark}
+		We do not claim a discrete Lyapunov decrease for $\R_A=1$, nor an extension to Model B: for (B) the analogous scheme preserves $e+z\le1$ only under a step-size restriction.
+	\end{remark}
+	
+	\section{Structural identifiability and analytic sensitivity}\label{sec:ident}
+	\subsection{Exact non-identifiability of the physical parameters}
+	Structural identifiability asks whether parameters can in principle be determined uniquely from ideal observations \cite{bellman1970}; practical identifiability asks whether finite, noisy data determine them with useful precision \cite{raue2009}. Calibration is only meaningful if parameters can be recovered. Define the composites
+	\[
+	\alpha=a_0\,m\,b,\quad \beta=a_0\,c,\quad r=\frac{p}{a_0},\quad \gamma,\ \mu_0,\ q .
+	\]
+	\begin{proposition}[Structural non-identifiability]\label{prop:ident}
+		System (A) with (N) depends on $\theta=(a_0,b,c,m,\gamma,\mu_0,p,q)\in\mathbb{R}^8$ only through $\Phi(\theta)=(\alpha,\beta,r,\gamma,\mu_0,q)\in\mathbb{R}^6$:
+		\[
+		\begin{aligned}
+			x'&=\alpha(1-r\eta)y(1-x)-\gamma x,\\
+			y'&=\beta(1-r\eta)x(1-y)-(\mu_0+q\eta)y.
+		\end{aligned}
+		\]
+		Consequently, for any $\kappa,\lambda>0$ the parameters $(a_0,p,m,b,c)\mapsto(\kappa a_0,\kappa p,\ m\lambda/\kappa,\ b/\lambda,\ c/\kappa)$ (with $\gamma,\mu_0,q$ unchanged) produce identical trajectories for all $\eta$, identical $\R_A(\eta)$, $\eta_c$ and $x^*$, whatever data on $x,y$ are observed. Moreover $\R_A(\eta)=\alpha\beta(1-r\eta)^2/\big(\gamma(\mu_0+q\eta)\big)$.
+	\end{proposition}
+	\begin{proof}
+		$a(\eta)\,mb=\alpha(1-r\eta)$ and $a(\eta)\,c=\beta(1-r\eta)$ since $a(\eta)=a_0(1-r\eta)$. The transformation leaves $\alpha=a_0mb\mapsto\kappa a_0\cdot\frac{m\lambda}{\kappa}\cdot\frac b\lambda=\alpha$, $\beta\mapsto\kappa a_0\frac c\kappa=\beta$ and $r=p/a_0$ unchanged. The reproduction number is $ma^2bc/(\gamma\mu)=[a\,mb][a\,c]/(\gamma\mu)$.
+	\end{proof}
+	\begin{corollary}[Consequences for calibration]\label{cor:ident}
+		(i) The fibres of $\theta\mapsto\Phi(\theta)$ have dimension at least $2$; no data, however abundant, can separate $m$, $b$, $a_0$ and $c$ individually from system (A) alone. (ii) $\eta_c$, $\R(\eta)$ and $x^*(\eta)$ are functions of $\Phi$, so they are not affected by this ambiguity: the quantity of policy interest can be identifiable even when its constituent entomological parameters are not. (iii) Priors should be specified on $\Phi$, with entomological data (biting rate, blood index, survival, sporozoite rates) entering through informative priors on $a_0$, $\mu_0$ and $\gamma$.
+	\end{corollary}
+	We do not claim that $\Phi$ itself is identifiable from prevalence data alone; that depends on the observation model and the range of $\eta$ available.
+	\subsection{Implicit sensitivity of the threshold}
+	The normalised forward sensitivity index (elasticity) of a quantity with respect to a parameter is the standard sensitivity measure of Chitnis et al.\ \cite{chitnis2008}; here the threshold is differentiated implicitly.
+	\begin{proposition}[Sensitivity of $\eta_c$]\label{prop:sens}
+		Let
+		\begin{equation*}
+			D=\frac{2p}{a(\eta_c)}+\frac{q}{\mu(\eta_c)}>0.
+		\end{equation*}
+		Let $\vartheta$ be any parameter. Then
+		\begin{equation*}
+			\frac{\partial\eta_c}{\partial\vartheta}
+			=\frac{1}{D}\left.
+			\frac{\partial\log\R_A}{\partial\vartheta}
+			\right|_{\eta=\eta_c}.
+		\end{equation*}
+		The corresponding derivatives are
+		\begin{equation*}
+			\begin{aligned}
+				\frac{\partial\log\R_A}{\partial m}&=\frac1m,
+				&\frac{\partial\log\R_A}{\partial b}&=\frac1b,\\
+				\frac{\partial\log\R_A}{\partial c}&=\frac1c,
+				&\frac{\partial\log\R_A}{\partial\gamma}&=-\frac1\gamma,\\
+				\frac{\partial\log\R_A}{\partial a_0}&=\frac2a,
+				&\frac{\partial\log\R_A}{\partial\mu_0}&=-\frac1\mu,\\
+				\frac{\partial\log\R_A}{\partial p}&=-\frac{2\eta}{a},
+				&\frac{\partial\log\R_A}{\partial q}&=-\frac{\eta}{\mu}.
+			\end{aligned}
+		\end{equation*}
+		All expressions are evaluated at $\eta=\eta_c$. In particular, the elasticities of $\eta_c$ with respect to $m,b,c,\gamma$ all have absolute value $1/(D\eta_c)$.
+	\end{proposition}
+	\begin{proof}
+		Differentiate $\log\R_A(\eta_c(\vartheta);\vartheta)=0$ implicitly and use $\partial_\eta\log\R_A=-D$ at $\eta_c$.
+	\end{proof}
+	
+	\section{Calibration to Togo: framework}\label{sec:cal}
+	\paragraph{Principle.} The Togolese parameter values of Section~\ref{sec:num} are point values derived from survey data (Appendix~\ref{app:deriv}). A full Bayesian calibration would replace them by posterior distributions informed by survey counts and entomological data and propagate these through $\R(\eta)=1$. The accompanying code (\texttt{calibration/}) implements this inference and is tested on simulated data.
+	
+	\paragraph{Parameter map.} Table~\ref{tab:map} links model quantities to measurable ones.
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{>{\raggedright}p{2.2cm}>{\raggedright}p{5.6cm}>{\raggedright\arraybackslash}p{6.6cm}}
+			\toprule
+			Quantity & Link to observable & Typical data source\\\midrule
+			$a_0$ & human blood index / gonotrophic-cycle length & entomological collections (landing, spray catches), blood-meal analyses\\
+			$\mu_0$ & $-\ln$(daily survival probability) & parity dissections, mark--recapture\\
+			$m$ & human-biting rate$/a_0$ & landing-catch rates, density surveys\\
+			$b,c$ & infection probabilities & experimental infection literature (identifiable only through $\alpha,\beta$)\\
+			$\gamma$ & 1/infectious duration (incl.\ treatment-seeking) & clinical literature; survey treatment-seeking\\
+			$\sigma$ (B) & 1/EIP, temperature dependent & climate data with EIP temperature relationships\\
+			$p,q$ & ITN-attributable biting reduction and mortality increase & experimental-hut trials, bioassays, local insecticide-resistance status\\
+			$\eta$ & net use $\times$ integrity/efficacy & national household surveys, distribution and durability monitoring\\
+			$x$ & parasite prevalence by district & national malaria surveys; routine data adjusted for testing and reporting\\\bottomrule
+		\end{tabular}
+		\caption{Mapping between model quantities and observables.}\label{tab:map}
+	\end{table*}
+	\paragraph{Statistical model.} For districts $i$ with effective coverage $\eta_i$ and survey counts $k_i\sim\mathrm{Bin}(n_i,x^*(\eta_i;\Phi))$, the posterior is $\pi(\Phi\mid\text{data})\propto\pi(\Phi)\prod_ix^{*\,k_i}(1-x^*)^{n_i-k_i}$. Because of Proposition~\ref{prop:ident}, the sampler may work in the six composites or in the physical parameters with informative priors; the posterior of $\eta_c$ is the same function either way. Report (i) the posterior of $\eta_c$, (ii) $P(\R(\eta)<1\mid\text{data})$ as a function of $\eta$, and (iii) the \emph{credible coverage} $\eta_{q}=\inf\{\eta:P(\R(\eta)<1\mid\text{data})\ge q\}$ for a stated level $q$ (e.g.\ $0.9$), which is the decision-relevant quantity for programme planning.
+	\paragraph{Further requirements for policy use.} Hierarchical structure across districts, model discrepancy terms, reporting and testing bias in routine data, spatial coupling and seasonality, measurement error in $\eta$, and out-of-sample validation (e.g.\ predicting later survey years). In simulation, the critical coverage is tightly constrained when data span coverage levels on both sides of $\eta_c$, because $x^*(\eta)\to0$ exactly at $\eta_c$; this holds for simulated data from the true model and should not be assumed for field data.
+	
+	\section{Results for Togo and numerical verification}\label{sec:num}
+	All results are reproducible with the scripts in \texttt{code/} (\texttt{togo\_table\_scenarios.py}, \texttt{malaria\_simulations.py}, \texttt{extra\_experiments.py}, \texttt{seasonal\_eta.py}).
+	\paragraph{Parameters.} Table~\ref{tab:togo} lists the values used. They are point values derived by the author from Togolese survey data through the conversions of Appendix~\ref{app:deriv} (Supplementary Table S1, \texttt{data/togo\_parameter\_table.csv}). The human-biting rate $\mathrm{HBR}=17.5$ bites per person per night is the mean of the measured range $0$--$35$ of human-landing catches \cite{koudaya2022}, taken as a working assumption, and $m=\mathrm{HBR}/a_0$. The rates $p$ and $q$ are in day$^{-1}$: at full coverage $p=0.25$ reduces the effective biting rate from $0.32$ to $0.07$ day$^{-1}$ ($78\%$), and $q=0.15$ raises the mosquito mortality rate from $0.10$ to $0.25$ day$^{-1}$ (a factor $2.5$). The EIP of $11$ days is not in the table and enters only Model B. The nationwide ITN distribution of 2026 \cite{rtg2026} has already taken place, but the effective coverage it achieved has not been measured; the $63.1\%$ use of the 2017 survey is a pre-campaign reference, and all results are therefore given as functions of $\eta\in[0,1]$.
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{>{\raggedright}p{1.5cm}>{\raggedright}p{2.4cm}>{\raggedright}p{6.0cm}>{\raggedright\arraybackslash}p{3.9cm}}
+			\toprule
+			Parameter&Value&Basis&Origin\\\midrule
+			$a_0$&$0.32$ day$^{-1}$&blood index $80\%$ divided by a $2.5$-day cycle&derived from surveys\\
+			$b$&$0.50$&mosquito-to-human infection probability&derived\\
+			$c$&$0.40$&human-to-mosquito infection probability&derived\\
+			$m$&$54.69$&$\mathrm{HBR}/a_0$, $\mathrm{HBR}=17.5$ (assumed mean of the measured range $0$--$35$), Kara region, July 2020 \cite{koudaya2022}&derived from field catches\\
+			$\gamma$&$0.10$ day$^{-1}$&$10$ days infectious; care-seeking $56\%$, national survey $2017$&derived and survey\\
+			$\mu_0$&$0.10$ day$^{-1}$&$10$-day lifespan, $\mu_0=1/L$&derived\\
+			$p$&$0.25$ day$^{-1}$&reference range $0.20$--$0.29$&derived\\
+			$q$&$0.15$ day$^{-1}$&central value of the range $0.05$--$0.30$&derived\\
+			use&$63.1\%$&ITN use, national survey $2017$ (ownership $85\%$) \cite{kombate2025}&direct survey value\\\bottomrule
+		\end{tabular}
+		\caption{Parameter values for Togo (Model A) and their origin.}\label{tab:togo}
+	\end{table*}
+	\subsection{Togo baseline: no coverage level suffices in Model A}
+	With these values $m=54.69$, $\R_A(0)=112.0$, $\R_A(0.631)=14.79$ and $\R_A(1)=2.144>1$. The condition $\R(1)<1$ of Proposition~\ref{prop:eta} fails: in Model A no effective coverage in $[0,1]$ brings the reproduction number below one, so Theorem~\ref{thm:gas} does not apply to this baseline and the infection persists at the endemic level of Theorem~\ref{thm:endemic}, with infectious fraction $x^*=0.980$ at $\eta=0$, $0.912$ at $\eta=0.631$ and $0.507$ at $\eta=1$. The critical vector density of Corollary~\ref{cor:mc} quantifies the gap (Table~\ref{tab:mc}): at the $2017$ use level, transmission falls below one only if the vector density is reduced by $93.2\%$ by measures other than nets (for example indoor residual spraying or larval control); at $\eta=1$ a reduction of $53.4\%$ remains necessary. A critical coverage $\eta_c$ exists only if $\mathrm{HBR}<\mathrm{HBR}_c(1)=8.16$ bites per person per night (Table~\ref{tab:hbr}).
+	\begin{table}[H]\centering\small
+		\begin{tabular}{ccccc}\toprule
+			$\eta$&$m_c(\eta)$&$\mathrm{HBR}_c(\eta)$&required cut from $m=54.69$\\\midrule
+			$0$&$0.488$&$0.156$&$99.1\%$\\$0.631$&$3.697$&$1.183$&$93.2\%$\\$0.80$&$7.639$&$2.444$&$86.0\%$\\$1.00$&$25.51$&$8.163$&$53.4\%$\\\bottomrule
+		\end{tabular}
+		\caption{Critical vector density $m_c(\eta)=\gamma\mu(\eta)/(a(\eta)^2bc)$ and the biting rate $\mathrm{HBR}_c=a_0m_c$ (bites per person per night).}\label{tab:mc}
+	\end{table}
+	\begin{table}[H]\centering\small
+		\begin{tabular}{cccccc}\toprule
+			HBR&$m$&$\R_A(0)$&$\R_A(1)$&$\eta_c$\\\midrule
+			$0.80$&$2.5$&$5.12$&$0.098$&$0.5240$\\$1.60$&$5$&$10.2$&$0.196$&$0.7060$\\$3.20$&$10$&$20.5$&$0.392$&$0.8530$\\$6.40$&$20$&$41.0$&$0.784$&$0.9669$\\$8.16$&$25.5$&$52.2$&$1.000$&$\approx1$\\$17.5$&$54.69$&$112.0$&$2.144$&none\\$35.0$&$109.4$&$224.0$&$4.288$&none\\\bottomrule
+		\end{tabular}
+		\caption{Critical coverage $\eta_c$ of Model A as a function of the human-biting rate (other parameters as in Table~\ref{tab:togo}).}\label{tab:hbr}
+	\end{table}
+	\begin{figure}[H]\centering\includegraphics[width=.85\linewidth]{figures/togo_R_mc.png}\caption{Left: $\R_A(\eta)$ for several biting rates (dotted line: $2017$ use level $0.631$). Right: critical vector density $m_c(\eta)$ and the density implied by $\mathrm{HBR}=17.5$.}\label{fig:togo}\end{figure}
+	\paragraph{Role of $p$, $q$ and the incubation period.} At $\mathrm{HBR}=17.5$, the extremes of the reference ranges give $\R_A(1)=6.30$ and $0.394$ for $p=0.20$ and $0.29$, and $3.57$ and $1.34$ for $q=0.05$ and $0.30$: at the upper end of $p$ nets alone would suffice, so the conclusion depends strongly on the biting-reduction coefficient. Including the $11$-day EIP (Model B) gives $\R_B(0)=53.3$, $\R_B(0.631)=4.709$, $\R_B(1)=0.572$ and $\eta_c^B=0.924$, so omission of the EIP changes the qualitative conclusion.
+	\subsection{Reference-density scenario used to verify the theory}
+	The theorems assume $\R(0)>1>\R(1)$ for the threshold statements. To verify them numerically we use the same parameters with $m=2.5$ (the midpoint of the reference range $1$--$4$ for $m$ in the table; $\mathrm{HBR}=0.8$): $\R_A(0)=5.12$, $\R_A(1)=0.098$, $\eta_c=0.524008$ (the root-finder and the closed form (\ref{eq:etac}) agree to eight digits). With the $11$-day EIP, $\R_B(0)=2.438$, $\R_B(1)=0.0261$ and $\eta_c^B=0.2388$. For $m=1,2,2.5,4$ the critical coverage is $0.238,\,0.458,\,0.524,\,0.651$.
+	\paragraph{Theorem checks.} For $300$ random initial states per model at $\eta=\eta_c+0.01$ the Lyapunov function never increased along RK4 trajectories (Figure~\ref{fig:lyap}), consistent with Theorem~\ref{thm:gas}. At $h=8$ days explicit Euler diverged at $\eta=0$ and produced negative states at $\eta=0.8$, while (NSFD) stayed in $[0,1]^2$ (Figure~\ref{fig:nsfd}). Observed orders against a DOP853 reference are $1.001$ (Euler), $1.016$ (NSFD) and $4.03$ (RK4).
+	\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/lyapunov.png}\caption{$V(t)$ for random initial states with $\R<1$ (Models A and B, reference-density scenario).}\label{fig:lyap}\end{figure}
+	\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/nsfd_vs_euler.png}\caption{Large-step behaviour ($h=8$ days). Left: $\R>1$ (explicit Euler fails). Right: $\R<1$ (Euler leaves the feasible region; NSFD remains in it).}\label{fig:nsfd}\end{figure}
+	\subsection{Decay rates and guaranteed elimination time}
+	Table~\ref{tab:rate} gives the rate of Theorem~\ref{thm:exp} and the time of Corollary~\ref{cor:time} for $u(0)=(0.30,0.15)$ and $\varepsilon=1\%$; the bound always exceeded the simulated time (Figure~\ref{fig:decay}). At $\eta_c+0.01$ the rate is $\rho=0.00223$ day$^{-1}$ (e-folding time about $449$ days), and $x(365)=1.73\%$ at $\eta=0.534$.
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{cccccc}\toprule
+			$\eta$&$\R_A$&$\rho$ (day$^{-1}$)&$\gamma\mu(1-\R_A)/(\gamma+\mu)$&day $x<1\%$ (simulation)&day $x<1\%$ (guaranteed)\\\midrule
+			$0.75$&$0.413$&$0.04697$&$0.03991$&$68.2$&$75.2$\\
+			$0.95$&$0.140$&$0.07916$&$0.06087$&$43.5$&$45.0$\\\bottomrule
+		\end{tabular}
+		\caption{Exponential rate and elimination-time bound (reference-density scenario). The fourth column is the near-threshold approximation of $\rho$, accurate only near $\R=1$.}\label{tab:rate}
+	\end{table*}
+	\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/decay_bound.png}\caption{Infectious humans $x(t)$ and the comparison bound $e^{J_0t}u_0$ (first component) for $\eta=0.75$ and $\eta=0.95$.}\label{fig:decay}\end{figure}
+	\subsection{Analytic sensitivity of the threshold}
+	Table~\ref{tab:sens} verifies Proposition~\ref{prop:sens} against central finite differences (agreement to five digits) with $D=3.485$ at $\eta_c=0.524008$. The baseline biting rate $a_0$ has by far the largest elasticity ($1.854$), followed by $p$ ($-0.759$); $m,b,c,\gamma$ share the magnitude $0.5475$.
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{lcccccccc}\toprule
+			$\vartheta$&$m$&$b$&$c$&$\gamma$&$a_0$&$\mu_0$&$p$&$q$\\\midrule
+			$\partial\eta_c/\partial\vartheta$&$0.1148$&$0.5738$&$0.7173$&$-2.869$&$3.036$&$-1.606$&$-1.591$&$-0.842$\\
+			elasticity&$0.548$&$0.548$&$0.548$&$-0.548$&$1.854$&$-0.307$&$-0.759$&$-0.241$\\\bottomrule
+		\end{tabular}
+		\caption{Implicit sensitivities of $\eta_c$ (Model A, reference-density scenario).}\label{tab:sens}
+	\end{table*}
+	\subsection{Shape of the net-response function}
+	With $a=a_0(1-\phi\eta^k)$, $\mu=\mu_0(1+\psi\eta^k)$, $\phi=p/a_0$, $\psi=q/\mu_0$, the critical coverage is $0.275,\,0.422,\,0.524,\,0.650,\,0.724,\,0.806$ for $k=0.5,\,0.75,\,1,\,1.5,\,2,\,3$ (Figure~\ref{fig:shape}). A concave (rapidly saturating) response lowers the required coverage and a convex one raises it; the functional form is a first-order modelling choice.
+	\begin{figure}[H]\centering\includegraphics[width=.5\linewidth]{figures/response_shape.png}\caption{$\R(\eta)$ for net-response exponents $k$; crossings of the horizontal line give $\eta_c$.}\label{fig:shape}\end{figure}
+	\subsection{Waning coverage}
+	Campaigns every $T=1095$ days with exponential retention of half-life $1500$ days give a trough equal to $0.603\,\eta_{\max}$. For $\eta_{\max}=0.90$ the trough $0.543$ exceeds $\eta_c=0.524$, so Theorem~\ref{thm:waning} guarantees elimination and $\R(\eta(t))<1$ at all times. For $\eta_{\max}=0.75$ the trough $0.452$ lies below $\eta_c$ and $\R>1$ for $29.1\%$ of the time; prevalence still declined, so the criterion is sufficient but not necessary (Figure~\ref{fig:waning}). The model has no importation, so a near-zero state cannot rebound.
+	\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/waning.png}\caption{Waning-coverage scenarios: coverage trajectories (left) and infectious humans (right).}\label{fig:waning}\end{figure}
+	\subsection{Seasonal coverage}
+	With $\eta(t)$ given by (\ref{eq:seas}) the monodromy matrix was computed by integrating $\Phi'=J_0(t)\Phi$ over one year. The multiplier is identical for $t_p=0,90,200$ days ($0.33266$ at $\bar\eta=0.55$, $A=0.3$), as Theorem~\ref{thm:season} predicts. Table~\ref{tab:season} gives the critical mean coverage $\bar\eta_c(A)$: seasonal variation raises the required mean coverage only modestly (from $0.5240$ to $0.5468$ at $A=0.4$), because strong protection in one part of the year compensates for weak protection in another on the logarithmic scale of the growth. The trough criterion is much more conservative: it would require $\bar\eta\ge\eta_c+A$ ($0.924$ at $A=0.4$).
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{ccc}\toprule
+			amplitude $A$&critical mean coverage $\bar\eta_c(A)$&mean required by trough criterion $\eta_c+A$\\\midrule
+			$0$&$0.5240$&$0.5240$\\$0.1$&$0.5252$&$0.6240$\\$0.2$&$0.5290$&$0.7240$\\$0.3$&$0.5358$&$0.8240$\\$0.4$&$0.5468$&$0.9240$\\\bottomrule
+		\end{tabular}
+		\caption{Seasonal critical mean coverage (Model A, reference-density scenario, sinusoidal $\eta(t)$).}\label{tab:season}
+	\end{table*}
+	Both cases of Figure~\ref{fig:season} have $\bar\eta=0.538>\eta_c$. For $A=0.2$ the trough is $0.34<\eta_c$ and $\R(\eta(t))>1$ for $48\%$ of the year, yet $\varrho=0.486<1$ and prevalence declines ($x(10\,\text{y})=5.9\times10^{-6}$). For $A=0.4$, $\varrho=1.933>1$ and the infection persists with seasonal peaks up to $10.2\%$ prevalence in the last year. The comparison bound $u(t)\le\Phi(t)u(0)$ was never violated. The amplitude of seasonal net use in Togo has not been measured, so amplitudes $A\le0.4$ are reported as a range.
+	\begin{figure}[H]\centering\includegraphics[width=.9\linewidth]{figures/seasonal.png}\caption{Seasonal coverage with $\bar\eta=0.538$: coverage (left), infectious humans $x(t)$ in the nonlinear model (centre) and the Floquet comparison bound (right) for $A=0.2$ and $A=0.4$.}\label{fig:season}\end{figure}
+	\subsection{Non-identifiability and prior-predictive uncertainty}
+	With $\kappa=1.3$, $\lambda=1.5$ the transformed parameters $(a_0,p,m,b,c)=(0.416,0.325,2.885,0.333,0.308)$ give $\R_A(0.46)=1.24334320$ to eight digits, as for the original set, and trajectories differing by at most $4.4\times10^{-12}$ (Proposition~\ref{prop:ident}). Sampling the table ranges uniformly ($a_0\in[0.22,0.45]$, $b\in[0.2,0.8]$, $c\in[0.1,0.8]$, $\gamma,\mu_0\in[0.05,0.20]$, $p\in[0.20,0.29]$, $q\in[0.05,0.30]$, $\mathrm{HBR}\in[0.5,35]$, EIP between $8$ and $14$ days; Model B) shows that nets alone are insufficient ($\R_B(1)\ge1$) in $33.0\%$ of draws and that a valid threshold exists in $65.7\%$; among those, the median $\eta_c^B$ is $0.751$ with $95\%$ interval $[0.161,0.987]$. The probability that $\R_B(\eta)<1$ is $0.21$ at $\eta=0.63$, $0.41$ at $0.80$ and $0.67$ at $\eta=1$ (Figure~\ref{fig:unc}). Rank correlations with $\R(0.5)$ are largest for $m$ ($+0.48$), $c$ ($+0.40$) and $b$ ($+0.30$). These probabilities reflect the assumed uniform distributions over the table ranges, not a posterior.
+	\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{figures/uncertainty.png}\caption{Prior-predictive critical coverage and $P(\R<1)$ over the table ranges (Model B).}\label{fig:unc}\end{figure}
+	
+	\section{Discussion and limitations}\label{sec:disc}
+	\paragraph{Interpretation.} The results separate three questions that are often conflated: \emph{whether} elimination occurs (Theorem~\ref{thm:gas}), \emph{how fast} (Theorem~\ref{thm:exp}) and \emph{what is learnable from data} (Proposition~\ref{prop:ident}). Near $\eta_c$ the first is answered ``yes'' but the second ``very slowly'', which matters for programme evaluation over finite horizons.
+	\paragraph{Policy.} No number in this paper is a recommended national target. The credible-coverage definition of Section~\ref{sec:cal} is the appropriate decision quantity once a calibrated posterior exists; distribution programmes should be judged by trough effective coverage (Theorem~\ref{thm:waning}) rather than by ownership or peak coverage.
+	\paragraph{Togo.} The central finding for the Togolese parameter set is that, with a biting rate of $17.5$ bites per person per night, nets alone cannot bring the reproduction number below one in this model, whatever the coverage achieved by the 2026 distribution, because $\R_A(1)=2.14>1$. Elimination then requires complementary reduction of vector density (Table~\ref{tab:mc}). The conclusion is sensitive to the biting-reduction coefficient $p$ (it reverses at $p=0.29$), to the biting rate (a threshold exists only below $8.2$ bites per person per night) and to the incubation period (with an $11$-day EIP, $\eta_c^B=0.924$). Regional and seasonal heterogeneity in the biting rate (measured range $0$--$35$) means that a single national threshold is not meaningful; district-level analysis is the appropriate next step.
+	\paragraph{Limitations.} The model omits age structure, acquired immunity (important for children under five and pregnancy), treatment, seasonality, spatial heterogeneity, importation and stochastic extinction. The endemic-equilibrium global result is proved for Model A only; the discretisation theorem applies to Model A only; the waning result is a sufficient condition; and seasonality is introduced in the coverage only (not in $m$, $a_0$ or $\mu_0$). The parameter values are point estimates without propagated uncertainty, the biting rate is an assumed mean of a measured range, and the EIP is not Togo-specific; threshold statements are therefore conditional. The model's infectious fraction $x^*$ is not a measured prevalence and has not been compared with survey prevalence; Ross--Macdonald models without acquired immunity tend to over-predict at high vector density.
+	
+	\section{Conclusions}\label{sec:concl}
+	For a Ross--Macdonald model with coverage-dependent biting and mortality, $\R\le1$ implies global elimination with an explicit rate for $\R<1$; for $\R>1$ the infection settles at a unique endemic level; the critical coverage is the unique root of $\R=1$ with explicit sensitivities; elimination is guaranteed under waning coverage whenever the trough exceeds $\eta_c$; and for seasonal coverage the exact threshold is given by the monodromy matrix, with only a modest increase of the required mean coverage (Section~\ref{sec:season}). The physical parameters are structurally non-identifiable, but $\eta_c$ is a well-defined function of six identifiable composites. The next step is calibration to Togolese entomological and survey data with full uncertainty propagation, followed by extensions with immunity, seasonality and spatial structure.
+	
+	\appendix
+	\section{Equilibrium and Jacobian computations}
+	\paragraph{Endemic equilibrium.} From $y'=0$: $y=acx/(\mu+acx)$. Substituting in $x'=0$: $mab\,y(1-x)=\gamma x$, so $mab\,ac(1-x)=\gamma(\mu+acx)$, i.e.\ $ma^2bc-\gamma\mu=x\,ac(\gamma+mab)$, giving $x^*$. For $\eta=0.2$: $a=0.25$, $\mu=0.13$, $\R_A=2.40385$, $x^*=0.013\times1.40385/(0.125\times0.35)=0.41714$, matching the simulated endemic level.
+	\paragraph{Spectral abscissa at the DFE.} $J_0$ has characteristic polynomial $\lambda^2+(\gamma+\mu)\lambda+\gamma\mu(1-\R_A)$; the roots are $\lambda_\pm$ of Theorem~\ref{thm:exp}.
+	\paragraph{Lyapunov derivative for (A).} Expanding $V'=x'+k\,y'$ with $k=mab/\mu$: $mab\,y-mab\,xy-\gamma x+\frac{mab\,ac}{\mu}x-\frac{mab\,ac}{\mu}xy-mab\,y$, so the $y$-terms cancel and $V'=\big(\frac{ma^2bc}{\mu}-\gamma\big)x-mab\big(1+\frac{ac}{\mu}\big)xy$, as stated.
+	\section{Derivation of the parameter values}\label{app:deriv}
+	Table~\ref{tab:deriv} gives the conversion from measured survey quantities to model parameters.
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{6.4cm}}
+			\toprule Parameter&Conversion&\shortstack[l]{Survey inputs to document\\(year, region, sample)}\\\midrule
+			$a_0$&$a_0=\mathrm{HBI}/\tau_{\rm gc}$&blood index (blood-meal analyses); gonotrophic-cycle length\\
+			$m$&$m=\mathrm{HBR}/a_0$&human-biting rate per person per night from landing catches\\
+			$\gamma$&$\gamma=1/D_{\rm inf}$&time to care, treatment coverage and efficacy (national survey); infectious duration\\
+			$\mu_0$&$\mu_0=1/L$ or $-\ln P_{\rm day}$&mosquito lifespan or daily survival (parity dissections)\\
+			$b,c$&infection probabilities&sporozoite--infection and gametocyte--infection data\\
+			$\eta$&use $\times$ net integrity/efficacy&household survey use, net condition and bioassay data\\
+			$p$&$p=r\,a_0$&fractional reduction $r$ in effective biting (hut trials, use data)\\
+			$q$&mortality rate increase per unit coverage&bioassay or hut-trial mortality converted to a rate\\\bottomrule
+		\end{tabular}
+		\caption{Conversions from survey quantities to model parameters.}\label{tab:deriv}
+	\end{table*}
+	The survey inputs, years and arithmetic for each derived value are recorded in Supplementary Table S1 (\texttt{data/togo\_parameter\_table.csv}), together with the range for each parameter.
+	
+	\section{Origin of the main formulas}\label{app:prov}
+	Table~\ref{tab:prov} states, for each main formula, whether it is taken from the literature, adapted from a standard method, or derived in this paper (with proof).
+	\begin{table*}[t]\centering\small
+		\begin{tabular}{>{\raggedright}p{4.1cm}>{\raggedright}p{5.2cm}>{\raggedright\arraybackslash}p{4.7cm}}
+			\toprule Result / formula&Source of the method&Status\\\midrule
+			Ross--Macdonald equations (A)&Macdonald \cite{macdonald1957}; Smith et al.\ \cite{smith2012}&standard model\\
+			$\R_A=ma^2bc/(\gamma\mu)$, factor $\sigma/(\sigma+\mu)$ in $\R_B$&next-generation method \cite{vdd2002}; \cite{macdonald1957,smith2012}&standard; computed here\\
+			$a(\eta)=a_0-p\eta$, $\mu(\eta)=\mu_0+q\eta$&modelling assumption&assumption of this paper\\
+			$\eta_c$ (quadratic) and $m_c(\eta)$&algebra from $\R=1$&derived here (Prop.~\ref{prop:eta}, Cor.~\ref{cor:mc})\\
+			Lyapunov function $V$ and GAS for $\R\le1$&left-eigenvector method \cite{shuai2013}; invariance principle \cite{lasalle1976}&method standard; function and proof here\\
+			Decay rate $\rho=-\lambda_+$, time bound&matrix exponential \cite[\S\S3.1--3.2]{teschl2012}; comparison for Metzler systems \cite{smith1995,berman1994}&adapted; derived here\\
+			Endemic equilibrium $x^*,y^*$ and stability&equilibrium algebra; planar cooperative systems \cite{smith1995}&derived here; cf.\ \cite{macdonald1957,smith2012}\\
+			Waning-coverage trough criterion&comparison argument (Lemma~\ref{lem:comp})&derived here\\
+			Seasonal Floquet criterion&periodic systems \cite[\S\S3.4, 3.6]{teschl2012}; \cite{bg2006,wz2008}&adapted; derived here\\
+			NSFD scheme and Theorem~\ref{thm:nsfd}&nonstandard schemes \cite{mickens1994}; $M$-matrices \cite{berman1994}&scheme in the spirit of \cite{mickens1994}; proof here\\
+			Scaling symmetry and identifiable composites&identifiability concepts \cite{bellman1970,raue2009}&derived here\\
+			Sensitivity $\partial\eta_c/\partial\vartheta$&implicit differentiation; elasticity index \cite{chitnis2008}&derived here\\\bottomrule
+		\end{tabular}
+		\caption{Where each main result comes from.}\label{tab:prov}
+	\end{table*}
+	
+	\section{Code availability}
+	All source code used for the numerical simulations, computational experiments,
+	and figure generation is publicly available in the GitHub repository:
+	\url{https://github.com/REPLACE-WITH-YOUR-USERNAME/REPOSITORY}.
+	The repository contains the simulation scripts, calibration code, input
+	templates, and figures associated with this study. Replace the placeholder
+	URL with the permanent public repository link before submission.
+	
+	\section*{Author contributions}
+	K.Y.A. developed the mathematical model, carried out the analytical
+	investigation, implemented the numerical methods, conducted the simulations,
+	analysed the results, and prepared the original manuscript.
+	Iftikhar Ahmed provided scientific supervision and critical review.
+	The final contribution statement should be confirmed by both contributors.
+	
+	\section*{Author identification}
+	Kofi Yosua Awougno: ORCID
+	\href{https://orcid.org/0009-0004-1333-3557}{0009-0004-1333-3557}.
+	Iftikhar Ahmed: supervisor; ORCID identifier to be added if available.
+	
+	\begin{thebibliography}{99}\small
+		\bibitem{macdonald1957} G. Macdonald, \emph{The Epidemiology and Control of Malaria}, Oxford University Press, 1957.
+		\bibitem{smith2012} D.L. Smith et al., Ross, Macdonald, and a theory for the dynamics and control of mosquito-transmitted pathogens, \emph{PLoS Pathogens} 8(4), e1002588, 2012.
+		\bibitem{hethcote2000} H.W. Hethcote, The mathematics of infectious diseases, \emph{SIAM Review} 42(4), 599--653, 2000.
+		\bibitem{chitnis2008} N. Chitnis, J.M. Hyman, J.M. Cushing, Determining important parameters in the spread of malaria through the sensitivity analysis of a mathematical model, \emph{Bull. Math. Biol.} 70, 1272--1296, 2008.
+		\bibitem{griffin2010} J.T. Griffin et al., Reducing \emph{Plasmodium falciparum} malaria transmission in Africa: a model-based evaluation of intervention strategies, \emph{PLoS Medicine} 7(8), e1000324, 2010.
+		\bibitem{vdd2002} P. van den Driessche, J. Watmough, Reproduction numbers and sub-threshold endemic equilibria for compartmental models of disease transmission, \emph{Math. Biosci.} 180, 29--48, 2002.
+		\bibitem{shuai2013} Z. Shuai, P. van den Driessche, Global stability of infectious disease models using Lyapunov functions, \emph{SIAM J. Appl. Math.} 73(4), 1513--1532, 2013.
+		\bibitem{lasalle1976} J.P. LaSalle, \emph{The Stability of Dynamical Systems}, SIAM, 1976.
+		\bibitem{smith1995} H.L. Smith, \emph{Monotone Dynamical Systems}, AMS, 1995.
+		\bibitem{berman1994} A. Berman, R.J. Plemmons, \emph{Nonnegative Matrices in the Mathematical Sciences}, SIAM, 1994.
+		\bibitem{mickens1994} R.E. Mickens, \emph{Nonstandard Finite Difference Models of Differential Equations}, World Scientific, 1994.
+		\bibitem{bg2006} N. Bacaër, S. Guernaoui, The epidemic threshold of vector-borne diseases with seasonality, \emph{J. Math. Biol.} 53, 421--436, 2006.
+		\bibitem{wz2008} W. Wang, X.-Q. Zhao, Threshold dynamics for compartmental epidemic models in periodic environments, \emph{J. Dynam. Differential Equations} 20, 699--717, 2008.
+		\bibitem{feng2015} Z. Feng, S. Ruan, Z. Teng, K. Wang et al., Stability and backward bifurcation in a malaria transmission model with applications to the control of malaria in China, \emph{Math. Biosci.} 266, 52--64, 2015.
+		\bibitem{koudaya2022} Y.E. Koudaya, K.M. Ahadji-Dabla, E. Koffi, P.P. Tatah, G.K. Ketoh, Indicators and vectors related to malaria transmission in the Kozah and Doufelgou (Kara region, North Togo), \emph{Int. J. Biol. Chem. Sci.} 16(1), 112--120, 2022, doi:10.4314/ijbcs.v16i1.10.
+		\bibitem{teschl2012} G. Teschl, \emph{Ordinary Differential Equations and Dynamical Systems}, Graduate Studies in Mathematics 140, American Mathematical Society, 2012.
+		\bibitem{bellman1970} R. Bellman, K.J. \AA str\"om, On structural identifiability, \emph{Math. Biosci.} 7(3--4), 329--339, 1970, doi:10.1016/0025-5564(70)90132-X.
+		\bibitem{raue2009} A. Raue, C. Kreutz, T. Maiwald, J. Bachmann, M. Schilling, U. Klingm\"uller, J. Timmer, Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood, \emph{Bioinformatics} 25(15), 1923--1929, 2009, doi:10.1093/bioinformatics/btp358.
+		\bibitem{eipt2018} INSEED, PNLP, INH \& ICF, \emph{Enqu\^ete sur les Indicateurs du Paludisme au Togo (EIPT) 2017}, Lom\'e, Togo and Rockville, USA, 2018.
+		\bibitem{who2026} WHO Regional Office for Africa, Children better protected against malaria in Togo, 2026.
+		\bibitem{rtg2026} R\'epublique Togolaise, Paludisme: la campagne de distribution de moustiquaires d\'emarre le 14 juillet, 9 July 2026.
+		\bibitem{kombate2025} G. Kombate et al., Dynamics in ownership, access and use of long-lasting insecticidal nets in Togo, \emph{PLOS Global Public Health} 5(4), e0004393, 2025.
+	\end{thebibliography}
+\end{document}

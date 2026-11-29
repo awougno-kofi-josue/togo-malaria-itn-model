@@ -1,0 +1,34 @@
+== Threshold ==
+Model A: eta_c (root-finder) = 0.52400803; quadratic formula = 0.52400803
+Model A: R(0)=5.12000, R(1)=0.09800
+Model B (EIP=11 d): R(0)=2.43810, R(1)=0.02613, eta_c=0.23883415
+
+== Lyapunov monotonicity (Theorems 2 and 3) ==
+Model A, eta=0.5340 (R=0.9656<1): max increment of V over 300 random starts = 0.00e+00
+Model B, eta=0.2488 (R=0.9638<1): max increment of V over 300 random starts = 0.00e+00
+
+== Large step sizes: explicit Euler vs NSFD (Model A, R>1 and R<1) ==
+eta=0.0, h=8.0: Euler min state = nan, max = nan; NSFD min = 1.500e-01, max = 0.644; x(200) ODE=0.64375, NSFD=0.64374
+eta=0.8, h=8.0: Euler min state = -0.649, max = 0.987; NSFD min = 1.701e-04, max = 0.300; x(200) ODE=0.00000, NSFD=0.00051
+observed order Euler: 1.001
+observed order RK4: 4.034
+observed order NSFD: 1.016
+
+== Prior-predictive uncertainty of the threshold (illustrative priors) ==
+Model B: P(R(0)>1 and R(1)<1) = 0.657; P(R(1)>=1, nets alone insufficient) = 0.330; among threshold-admitting draws eta_c quantiles 2.5/50/97.5% = 0.161 / 0.751 / 0.987
+P(R<1) at eta=0.63: 0.212; at 0.80: 0.408; at 1.0: 0.667
+Spearman rank correlation of R(0.5) with parameters:
+  a0     +0.275
+  b      +0.299
+  c      +0.396
+  m      +0.481
+  g      -0.295
+  mu0    -0.294
+  p      -0.018
+  q      -0.240
+  sigma  +0.085
+
+== Time-to-below-1% for Model A (illustrative) ==
+eta=0.5340: x(365)=0.01734; first day with x<1%: never within 365 d
+eta=0.7500: x(365)=0.00000; first day with x<1%: 68.2
+eta=0.9500: x(365)=0.00000; first day with x<1%: 43.5
