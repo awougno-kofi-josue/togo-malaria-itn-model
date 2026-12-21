@@ -1,0 +1,18 @@
+eta_c (constant coverage) = 0.524008
+
+== Phase independence of the Floquet multiplier ==
+eta_bar=0.55, A=0.3, t_peak=0: multiplier=0.33266005
+eta_bar=0.55, A=0.3, t_peak=90: multiplier=0.33266005
+eta_bar=0.55, A=0.3, t_peak=200: multiplier=0.33266005
+
+== Mean-coverage threshold eta_bar_c(A): Floquet multiplier = 1 ==
+A=0.0: eta_bar_c=0.5240; trough criterion would need eta_bar >= eta_c + A = 0.5240
+A=0.1: eta_bar_c=0.5252; trough criterion would need eta_bar >= eta_c + A = 0.6240
+A=0.2: eta_bar_c=0.5290; trough criterion would need eta_bar >= eta_c + A = 0.7240
+A=0.3: eta_bar_c=0.5358; trough criterion would need eta_bar >= eta_c + A = 0.8240
+A=0.4: eta_bar_c=0.5468; trough criterion would need eta_bar >= eta_c + A = 0.9240
+
+== Nonlinear check, eta_bar between thr(0.2) and thr(0.4) ==
+chosen eta_bar=0.538
+A=0.2: trough=0.34, R(eta(t))>1 for 0.48 of the time; multiplier=0.4863; x(10y)=5.945e-06; max x last year=8.545e-05; max(x-bound)=0.0e+00
+A=0.4: trough=0.14, R(eta(t))>1 for 0.49 of the time; multiplier=1.9329; x(10y)=7.499e-04; max x last year=1.015e-01; max(x-bound)=0.0e+00

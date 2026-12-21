@@ -1,0 +1,9 @@
+code,indicator,value_togo,range_min_max,source_as_provided_by_author
+a0,Biting frequency of Anopheles (human blood index / gonotrophic cycle),"0.32 bites/day (HBI 80%, cycle 2.5 d)","0.22-0.45 /day (model ref 0.20-0.40)","Conversion table (Kofi) and literature An. gambiae s.l. West Africa"
+b,Mosquito-to-human transmission efficiency,0.50,0.20-0.80,"Conversion table (Kofi) and literature P. falciparum / An. gambiae"
+c,Human-to-mosquito transmission efficiency,0.40,0.10-0.80,"Conversion table (Kofi) and literature on gametocytaemia"
+m,Vector density per person (HBR),"HBR 17.5 bites/person/night (assumed mean of the measured range 0-35); m = HBR/a0 = 54.69","HBR 0-35 (6-35 excluding Siou); model ref m 1-4","Koudaya et al., 2022, Int. J. Biol. Chem. Sci. 16(1):112-120 (collections July 2020); m = HBR/a0"
+g,Mean infectious duration (care seeking + ACT),"10 days (g = 0.10 /day; ACT 3 d; care seeking 56% EIPT 2017; ACT 76% in treated children)","5-20 days (g 0.05-0.20 /day); care seeking Kara 51%-78% (<5 y), 35%-69% (pregnant women)","Agossou A.A. (Oct 2015, PNLP/SIS 2014); INSEED, PNLP, INH & ICF (2018) EIPT 2017; Koudaya et al. (2022); g = 1/duration"
+mu0,Natural longevity of anophelines,"10 days (mu0 = 0.10 /day)","5-20 days (mu0 0.05-0.20 /day); parity ref 60%-85%","Ross-Macdonald conversion (mu0 = 1/L) and entomological surveillance (PMI VectorLink / PNLP)"
+p,ITN use and bite reduction,"ITN use 63.1% (household ownership 85%; 80.8% if access); p = 0.25 /day","use 47.8% (urban) - 72.2% (rural); 69.1% pregnant women - 69.7% children <5 y; p ref 0.20-0.29 /day","INSEED, PNLP, INH & ICF 2018, EIPT 2017 (Chap. 2, Table 2.5)"
+q,ITN-induced mosquito mortality and insecticide resistance,"q = 0.15 /day (central value in the range)","0.05-0.30 /day","WHO bioassays / PNLP and PMI VectorLink Togo (modelling reference range)"

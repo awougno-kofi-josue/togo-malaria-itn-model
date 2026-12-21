@@ -1,0 +1,5 @@
+district,eta,n_tested,n_positive
+# eta = EFFECTIVE protected fraction (net use x net condition/efficacy), NOT household ownership.
+# n_positive/n_tested = parasite prevalence in a survey (e.g. children 6-59 months, RDT or microscopy).
+# Replace the rows below with real survey/DHIS2-derived values; none are supplied here.
+EXAMPLE_DISTRICT_1,0.00,0,0
